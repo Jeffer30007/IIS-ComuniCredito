@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos - ComuniCrédito</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="sidebar">
+        <h4 class="text-white text-center mb-4"><i class="bi bi-wallet2"></i> ComuniCrédito</h4>
+        <a href="../dashboard.html"><i class="bi bi-house-door"></i> Dashboard</a>
+        <a href="usuarios.html"><i class="bi bi-people"></i> Usuarios</a>
+        <a href="prestamos.html" class="active"><i class="bi bi-cash-stack"></i> Préstamos</a>
+        <a href="pagos.html"><i class="bi bi-credit-card"></i> Pagos</a>
+        <a href="historial.html"><i class="bi bi-clock-history"></i> Historial</a>
+        <a href="reportes.html"><i class="bi bi-graph-up"></i> Reportes</a>
+    </div>
+
+    <div class="top-navbar">
+        <span class="fs-5 fw-bold text-primary">Gestión de Préstamos</span>
+        <button class="btn btn-outline-danger btn-sm" onclick="cerrarSesion()"><i class="bi bi-box-arrow-right"></i> Salir</button>
+    </div>
+
+    <div class="main-content">
+        <div id="alert-container"></div>
+        <div class="card card-modern p-4">
+            <div class="d-flex justify-content-between mb-3">
+                <input type="text" id="buscarPrestamo" class="form-control w-50" placeholder="Buscar préstamo...">
+                <button class="btn btn-primary-custom" onclick="abrirModalNuevo()">
+                    <i class="bi bi-plus-circle"></i> Nuevo Préstamo
+                </button>
+            </div>
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Monto</th>
+                        <th>Plazo</th>
+                        <th>Saldo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPrestamos"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPrestamo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitlePrestamo">Registrar Préstamo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formPrestamo">
+                        <input type="hidden" id="prestamoId">
+                        <div class="mb-3">
+                            <label>Cliente</label>
+                            <select id="selectCliente" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3"><label>Monto ($)</label><input type="number" step="0.01" min="0.01" id="monto" class="form-control" required></div>
+                        <div class="mb-3"><label>Fecha</label><input type="date" id="fecha" class="form-control" required></div>
+                        <div class="mb-3"><label>Plazo (Meses)</label><input type="number" min="1" id="plazo" class="form-control" required></div>
+                        <div class="mb-3"><label>Observación</label><textarea id="observacion" class="form-control"></textarea></div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Guardar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalEliminarPrestamo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-danger">Confirmar Eliminación</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="fs-5">¿Está seguro de eliminar este préstamo?</p>
+                    <input type="hidden" id="prestamoEliminarId">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" onclick="confirmarEliminarPrestamo()">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/historial.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/prestamos.js"></script>
+</body>
+</html>
