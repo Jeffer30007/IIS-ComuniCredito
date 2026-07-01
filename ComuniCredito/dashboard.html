@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ComuniCrédito</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/dashboard.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h4 class="text-white text-center mb-4"><i class="bi bi-wallet2"></i> ComuniCrédito</h4>
+        <a href="dashboard.html" class="active"><i class="bi bi-house-door"></i> Dashboard</a>
+        <a href="pages/usuarios.html"><i class="bi bi-people"></i> Usuarios</a>
+        <a href="pages/prestamos.html"><i class="bi bi-cash-stack"></i> Préstamos</a>
+        <a href="pages/pagos.html"><i class="bi bi-credit-card"></i> Pagos</a>
+        <a href="pages/historial.html"><i class="bi bi-clock-history"></i> Historial</a>
+        <a href="pages/reportes.html"><i class="bi bi-graph-up"></i> Reportes</a>
+    </div>
+
+    <div class="top-navbar">
+        <span class="fs-5 fw-bold text-primary">Panel de Control</span>
+        <button class="btn btn-outline-danger btn-sm" onclick="cerrarSesion()"><i class="bi bi-box-arrow-right"></i> Salir</button>
+    </div>
+
+    <div class="main-content">
+        <div class="row g-4">
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Total Usuarios</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value" id="totUsers">0</span><i class="bi bi-people metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Total Préstamos</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value" id="totLoans">0</span><i class="bi bi-file-earmark-text metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Préstamos Activos</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value text-success" id="actLoans">0</span><i class="bi bi-check-circle metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Préstamos Pendientes</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value text-warning" id="pendLoans">0</span><i class="bi bi-hourglass-split metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Préstamos Pagados</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value text-primary" id="paidLoans">0</span><i class="bi bi-award metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Préstamos Rechazados</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value text-danger" id="rejLoans">0</span><i class="bi bi-x-circle metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Total Dinero Prestado</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value" id="totMoney">$0.00</span><i class="bi bi-currency-dollar metric-icon"></i></div></div></div>
+            <div class="col-md-3"><div class="card card-modern metric-card p-3"><h6 class="text-muted">Saldo Pendiente a Cobrar</h6><div class="d-flex justify-content-between align-items-center"><span class="metric-value text-danger" id="totSaldo">$0.00</span><i class="bi bi-graph-down metric-icon"></i></div></div></div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/historial.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
