@@ -49,8 +49,8 @@ Para evidenciar el funcionamiento del sistema se incluirán capturas de pantalla
 •	Panel principal. 
 •	Registro de usuarios. 
 •	Gestión de préstamos. 
-•	Registro de pagos.
-•	Consulta del historial.
+•	Registro de pagos e historial.
+•	Consulta del historial de operaciones (Auditoría).
 •	Reportes. 
  
 
