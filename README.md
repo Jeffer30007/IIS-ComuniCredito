@@ -16,13 +16,14 @@ Funcionalidades
 •	Inicio de sesión. 
 •	Gestión de usuarios. 
 •	Gestión de préstamos. 
-•	Registro de pagos. 
-•	Consulta de información. 
-•	Reportes básicos. 
+•	Gestión de pagos. 
+•	Historial de pagos. 
+•	Historial de operaciones (Auditoría).
+•	Reportes.
 
 Integrantes
-•	Integrante 1. 
-•	Integrante 2. 
+•	Jefferson David Barrera Andrade
+•	Byron David Avilez Cruz
 
 Prototipo Funcional
 El sistema desarrollado cumple con las funcionalidades mínimas solicitadas para el proyecto.
